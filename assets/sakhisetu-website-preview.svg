@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
+<title id="title">SakhiSetu website preview</title>
+<desc id="desc">A visual mockup of the SakhiSetu handmade marketplace, showing its navigation, hero section, craft categories, product cards and artisan mission.</desc>
+<defs>
+ <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#ead8bd"/></linearGradient>
+ <linearGradient id="photo1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8c9a4"/><stop offset="1" stop-color="#b87959"/></linearGradient>
+ <linearGradient id="photo2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5d9c2"/><stop offset="1" stop-color="#a9a083"/></linearGradient>
+ <linearGradient id="photo3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eac8ad"/><stop offset="1" stop-color="#9a6752"/></linearGradient>
+ <linearGradient id="photo4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5d0a8"/><stop offset="1" stop-color="#b18b50"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#6b4b3d" flood-opacity=".10"/></filter>
+</defs>
+<rect width="1440" height="1040" fill="#fbf6ec"/>
+<rect x="0" y="0" width="1440" height="92" fill="#fbf6ec"/>
+<path d="M0 91.5H1440" stroke="#dfd1b9"/>
+<g transform="translate(72 16)">
+ <circle cx="29" cy="29" r="27" fill="#682431"/><path d="M29 9c-10 9-13 17 0 37 13-20 10-28 0-37Zm-17 18c10-2 14 2 17 19-15-5-20-10-17-19Zm34 0c-10-2-14 2-17 19 15-5 20-10 17-19Z" fill="#f4dfb6"/>
+ <text x="70" y="31" fill="#682431" font-family="Georgia,serif" font-size="27" font-weight="bold">SAKHI SETU</text><text x="72" y="52" fill="#8d765e" font-family="Arial,sans-serif" font-size="10" letter-spacing="2">CONNECT · COLLABORATE · GROW</text>
+</g>
+<g font-family="Arial,sans-serif" font-size="14" fill="#49372f"><text x="650" y="49">Shop</text><text x="720" y="49">Categories</text><text x="824" y="49">Our Artisans</text><text x="930" y="49">About</text></g>
+<rect x="1050" y="25" width="132" height="42" rx="8" fill="#fff" stroke="#dfd1b9"/><text x="1070" y="51" fill="#49372f" font-family="Arial,sans-serif" font-size="13">English  ▾</text>
+<rect x="1195" y="25" width="86" height="42" rx="8" fill="none" stroke="#682431"/><text x="1211" y="51" fill="#682431" font-family="Arial,sans-serif" font-size="13">Sign in</text>
+<rect x="1294" y="25" width="85" height="42" rx="8" fill="#682431"/><text x="1312" y="51" fill="#fff" font-family="Arial,sans-serif" font-size="13">Join us</text>
+<rect x="72" y="126" width="1296" height="350" rx="19" fill="url(#hero)" stroke="#dfd1b9"/>
+<g transform="translate(125 181)">
+ <text x="0" y="0" fill="#b18b50" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="3">A MARKETPLACE WITH A PURPOSE</text>
+ <text x="0" y="78" fill="#682431" font-family="Georgia,serif" font-size="61">Every creation</text><text x="0" y="145" fill="#682431" font-family="Georgia,serif" font-size="61">has a story.</text>
+ <text x="0" y="190" fill="#76685c" font-family="Arial,sans-serif" font-size="17">Discover handmade treasures created by talented women across India.</text>
+ <text x="0" y="219" fill="#76685c" font-family="Arial,sans-serif" font-size="17">Celebrate heritage, support local craftsmanship and help creativity</text><text x="0" y="248" fill="#76685c" font-family="Arial,sans-serif" font-size="17">find its place in the world.</text>
+ <rect x="0" y="275" width="208" height="48" rx="8" fill="#682431"/><text x="21" y="305" fill="#fff" font-family="Arial,sans-serif" font-size="14">Explore the collection →</text>
+ <rect x="220" y="275" width="164" height="48" rx="8" fill="none" stroke="#682431"/><text x="243" y="305" fill="#682431" font-family="Arial,sans-serif" font-size="14">Become a seller</text>
+</g>
+<g transform="translate(1010 160)">
+ <circle cx="160" cy="130" r="119" fill="#f6e9d5" opacity=".8"/>
+ <path d="M160 34c-37 33-47 62 0 147 47-85 37-114 0-147Zm-74 71c43-8 62 9 74 76-64-20-86-40-74-76Zm148 0c-43-8-62 9-74 76 64-20 86-40 74-76Z" fill="#9a5746"/>
+ <path d="M160 31v161" stroke="#682431" stroke-width="3" opacity=".55"/>
+ <text x="160" y="285" text-anchor="middle" fill="#682431" font-family="Georgia,serif" font-size="28">सखी सेतु</text>
+ <text x="160" y="313" text-anchor="middle" fill="#8d765e" font-family="Arial,sans-serif" font-size="11" letter-spacing="3">CRAFTED WITH HEART</text>
+</g>
+<g transform="translate(72 522)">
+ <text x="0" y="0" fill="#b18b50" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="3">EXPLORE OUR WORLD</text>
+ <text x="0" y="43" fill="#682431" font-family="Georgia,serif" font-size="34">Shop by category</text>
+ <text x="0" y="70" fill="#76685c" font-family="Arial,sans-serif" font-size="14">Crafted with care. Rooted in tradition.</text>
+ <g transform="translate(0 95)" font-family="Georgia,serif" text-anchor="middle">
+  <rect width="306" height="112" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><text x="153" y="47" font-size="32" fill="#9a5746">✿</text><text x="153" y="79" font-size="20" fill="#682431">Jewellery</text>
+  <rect x="330" width="306" height="112" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><text x="483" y="47" font-size="32">🏺</text><text x="483" y="79" font-size="20" fill="#682431">Pottery</text>
+  <rect x="660" width="306" height="112" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><text x="813" y="47" font-size="32">👜</text><text x="813" y="79" font-size="20" fill="#682431">Bags</text>
+  <rect x="990" width="306" height="112" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><text x="1143" y="47" font-size="32">🎨</text><text x="1143" y="79" font-size="20" fill="#682431">Paintings</text>
+ </g>
+</g>
+<g transform="translate(72 770)">
+ <text x="0" y="0" fill="#b18b50" font-family="Arial,sans-serif" font-size="12" font-weight="bold" letter-spacing="3">MADE BY HAND, SHARED WITH HEART</text>
+ <text x="0" y="42" fill="#682431" font-family="Georgia,serif" font-size="32">The artisan collection</text>
+ <g transform="translate(0 62)" filter="url(#shadow)">
+  <rect width="306" height="160" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><rect width="306" height="103" rx="12" fill="url(#photo1)"/><circle cx="153" cy="51" r="31" fill="none" stroke="#f9e8bd" stroke-width="5"/><circle cx="153" cy="51" r="13" fill="#f9e8bd"/><text x="17" y="128" fill="#682431" font-family="Georgia,serif" font-size="17">Handcrafted Jewellery</text><text x="17" y="149" fill="#76685c" font-family="Arial,sans-serif" font-size="12">Sample artisan listing</text>
+  <rect x="330" width="306" height="160" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><rect x="330" width="306" height="103" rx="12" fill="url(#photo2)"/><path d="M450 75q30-80 66 0z" fill="#a66e4d"/><ellipse cx="483" cy="76" rx="39" ry="9" fill="#81563f"/><text x="347" y="128" fill="#682431" font-family="Georgia,serif" font-size="17">Earthy Pottery</text><text x="347" y="149" fill="#76685c" font-family="Arial,sans-serif" font-size="12">Sample artisan listing</text>
+  <rect x="660" width="306" height="160" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><rect x="660" width="306" height="103" rx="12" fill="url(#photo3)"/><path d="M760 33h106l-13 57h-80z" fill="#6c4938" stroke="#f1d7b4" stroke-width="4"/><path d="M780 34q0-40 32-15q32-25 32 15" fill="none" stroke="#6c4938" stroke-width="7"/><text x="677" y="128" fill="#682431" font-family="Georgia,serif" font-size="17">Handwoven Bag</text><text x="677" y="149" fill="#76685c" font-family="Arial,sans-serif" font-size="12">Sample artisan listing</text>
+  <rect x="990" width="306" height="160" rx="12" fill="#fffdf8" stroke="#dfd1b9"/><rect x="990" width="306" height="103" rx="12" fill="url(#photo4)"/><rect x="1080" y="13" width="126" height="78" fill="#f6e9d5" stroke="#8a553c" stroke-width="5"/><path d="M1090 79l28-43 23 28 20-34 35 49" fill="none" stroke="#8a553c" stroke-width="4"/><text x="1007" y="128" fill="#682431" font-family="Georgia,serif" font-size="17">Folk Art Painting</text><text x="1007" y="149" fill="#76685c" font-family="Arial,sans-serif" font-size="12">Sample artisan listing</text>
+ </g>
+</g>
+<rect x="0" y="1008" width="1440" height="32" fill="#402126"/><text x="720" y="1029" text-anchor="middle" fill="#f8eddd" font-family="Arial,sans-serif" font-size="12" letter-spacing="1">SAKHI SETU  ·  CONNECT  ·  COLLABORATE  ·  GROW</text>
+</svg>
