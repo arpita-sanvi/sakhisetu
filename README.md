@@ -9,11 +9,11 @@
 
 ---
 
-## Website preview
+## Animated website preview
 
-![SakhiSetu website preview](assets/sakhisetu-website-preview.svg)
+![Animated SakhiSetu website preview](assets/sakhisetu-website-preview.svg)
 
-*The SVG is a lightweight visual overview of the website's design and main sections. Open the [live demo](https://arpita-sanvi.github.io/sakhisetu/) to explore the interactive preview.*
+*The SVG preview includes gentle floating artwork, softly pulsing decorative accents and staggered entrance animations for the category and product cards. Motion automatically reduces when a visitor has enabled reduced-motion preferences. Open the [live demo](https://arpita-sanvi.github.io/sakhisetu/) to explore the interactive website.*
 
 ## The idea
 
