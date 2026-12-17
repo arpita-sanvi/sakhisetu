@@ -1,15 +1,43 @@
 // Vercel serverless endpoint for BharatGen Param semantic product search.
 const EMBEDDINGS_URL = "https://api-3cf4b59f.bharatgen.com/v1/embeddings";
 
-function cosineSimilarity(a, b) {
+function orderedVectors(data) {
+  if (!data || !Array.isArray(data.data)) return [];
+  return data.data
+    .slice()
+    .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
+    .map((item) => item.embedding || item.vector);
+}
+
+function dotProduct(a, b) {
   if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return -1;
-  let dot = 0, aa = 0, bb = 0;
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-    aa += a[i] * a[i];
-    bb += b[i] * b[i];
+  let score = 0;
+  for (let i = 0; i < a.length; i++) score += a[i] * b[i];
+  return score;
+}
+
+async function embed(input, apiKey, instruction) {
+  const payload = { model: "param2-embedding", input };
+  if (instruction) payload.instruction = instruction;
+
+  const response = await fetch(EMBEDDINGS_URL, {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + apiKey,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    console.error("BharatGen embeddings request failed:", response.status);
+    throw new Error("Embedding provider request failed");
   }
-  return aa && bb ? dot / (Math.sqrt(aa) * Math.sqrt(bb)) : -1;
+  const vectors = orderedVectors(data);
+  if (vectors.length !== input.length || !vectors.every(Array.isArray)) {
+    throw new Error("Unexpected embedding response format");
+  }
+  return vectors;
 }
 
 module.exports = async function handler(req, res) {
@@ -26,45 +54,27 @@ module.exports = async function handler(req, res) {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
     const query = String(body.query || "").trim().slice(0, 300);
     const products = Array.isArray(body.products) ? body.products.slice(0, 80) : [];
-    if (!query || !products.length) return res.status(400).json({ error: "A query and product list are required" });
-
-    const texts = [
-      query,
-      ...products.map((p) => [
-        p.name || "",
-        p.category || "",
-        p.maker || "",
-        p.description || ""
-      ].join(". ").slice(0, 1200))
-    ];
-
-    const upstream = await fetch(EMBEDDINGS_URL, {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + apiKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ model: "param2-embedding", input: texts })
-    });
-
-    const data = await upstream.json().catch(() => ({}));
-    if (!upstream.ok) {
-      console.error("BharatGen embeddings request failed:", upstream.status);
-      return res.status(502).json({ error: "Embedding provider request failed" });
+    if (!query || !products.length) {
+      return res.status(400).json({ error: "A query and product list are required" });
     }
 
-    const vectors = Array.isArray(data.data)
-      ? data.data.map((item) => item.embedding || item.vector)
-      : [];
-    if (vectors.length !== texts.length || !vectors.every(Array.isArray)) {
-      console.error("Unexpected BharatGen embeddings response shape");
-      return res.status(502).json({ error: "Unexpected embedding response format" });
-    }
+    const documents = products.map((p) => [
+      p.name || "",
+      p.category || "",
+      p.maker || "",
+      p.description || ""
+    ].join(". ").slice(0, 1200));
 
-    const queryVector = vectors[0];
+    // Param2 uses a retrieval instruction for queries, but not for document passages.
+    const [queryVectors, documentVectors] = await Promise.all([
+      embed([query], apiKey, "Retrieve text based on user query."),
+      embed(documents, apiKey)
+    ]);
+
+    const queryVector = queryVectors[0];
     const ranked = products.map((product, index) => ({
       id: product.id,
-      score: cosineSimilarity(queryVector, vectors[index + 1])
+      score: dotProduct(queryVector, documentVectors[index])
     })).filter((item) => item.score >= 0)
       .sort((a, b) => b.score - a.score);
 
@@ -73,7 +83,7 @@ module.exports = async function handler(req, res) {
       results: ranked.map(({ id, score }) => ({ id, score }))
     });
   } catch (error) {
-    console.error("Semantic search error:", error);
-    return res.status(500).json({ error: "Unable to complete semantic search" });
+    console.error("Semantic search error:", error.message);
+    return res.status(502).json({ error: "Unable to complete semantic search" });
   }
 };
